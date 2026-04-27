@@ -1,0 +1,6 @@
+INSERT INTO articulo (titulo, resumen, archivo_pdf, calificacion) VALUES ('Clasificación de Especies Arbóreas', 'Identificación de árboles en Chimayoy usando YOLOv8.', 'pdf_articulo_1.pdf', 0);
+INSERT INTO articulo (titulo, resumen, archivo_pdf, calificacion) VALUES ('Selección Automática de Café', 'Sistema para separar granos maduros y detectar plagas.', 'pdf_articulo_2.pdf', 0);
+INSERT INTO articulo (titulo, resumen, archivo_pdf, calificacion) VALUES ('Reconocimiento Emocional en el Aula', 'Detección de estados de ánimo mediante redes neuronales.', 'pdf_articulo_3.pdf', 0);
+INSERT INTO articulo (titulo, resumen, archivo_pdf, calificacion) VALUES ('Neurociencia y Matemáticas para Niños', 'Aplicación lúdica para el aprendizaje de matemáticas.', 'pdf_articulo_4.pdf', 0);
+INSERT INTO articulo (titulo, resumen, archivo_pdf, calificacion) VALUES ('Temperatura con Sensores Infrarrojos', 'Medición de temperatura sin contacto para salud.', 'pdf_articulo_5.pdf', 0);
+INSERT INTO articulo (titulo, resumen, archivo_pdf, calificacion) VALUES ('LMS para Semilleros (AUNAR)', 'Plataforma web para la gestión de proyectos de investigación.', 'pdf_articulo_6.pdf', 0);

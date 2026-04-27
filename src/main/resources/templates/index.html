@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revista Digital AUNAR | Inicio</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <link rel="stylesheet" th:href="@{/css/estilos-globales.css}">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
+                <img th:src="@{/img/logo-aunar.png}" alt="Logo" height="40" class="me-2">
+                <span>Revista Digital AUNAR</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active fw-bold" th:href="@{/}">INICIO</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/articulos}">ARTÍCULOS</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/contacto}">CONTACTO</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5" style="max-width: 1000px;">
+        <div class="row align-items-center">
+            <div class="col-md-7">
+                <h1 class="display-3 fw-bold mb-4">REVISTA DIGITAL</h1>
+                <div class="text-column">
+                    <p class="lead"><strong></strong> La universidad ha dado un paso agigantado hacia el futuro de la educación y la tecnología.</p>
+                    <p>Bienvenido a nuestra plataforma de divulgación científica. Aquí encontrarás las investigaciones más recientes de nuestros semilleros, desde visión artificial hasta neurociencia aplicada.</p>
+                    <p>Explora, califica y comparte el conocimiento generado por la comunidad AUNAR.</p>
+                </div>
+            </div>
+            <div class="col-md-5 text-center">
+                <img th:src="@{/images/modelo.png}" class="img-fluid rounded shadow-lg" alt="Asistente Virtual" style="max-height: 400px;">
+            </div>
+        </div>
+
+        <div class="my-5 p-4 border-0 rounded-4 bg-white shadow-sm">
+            <div class="row text-center align-items-center">
+                <div class="col-md-6 border-end">
+                    <h6 class="text-muted mb-3">CALIFÍCANOS</h6>
+                    <div class="star-rating mb-2" id="starRating">
+                        <i class="bi bi-star fs-3 mx-1" data-value="1" style="cursor:pointer"></i>
+                        <i class="bi bi-star fs-3 mx-1" data-value="2" style="cursor:pointer"></i>
+                        <i class="bi bi-star fs-3 mx-1" data-value="3" style="cursor:pointer"></i>
+                        <i class="bi bi-star fs-3 mx-1" data-value="4" style="cursor:pointer"></i>
+                        <i class="bi bi-star fs-3 mx-1" data-value="5" style="cursor:pointer"></i>
+                    </div>
+                    <small id="ratingResult" class="text-primary fw-bold">Haz clic para votar</small>
+                </div>
+                <div class="col-md-6">
+                    <h6 class="text-muted mb-3">COMPARTIR REVISTA</h6>
+                    <div class="d-flex justify-content-center gap-4">
+                        <i class="bi bi-facebook fs-2 text-primary" style="cursor:pointer" onclick="share('fb')"></i>
+                        <i class="bi bi-whatsapp fs-2 text-success" style="cursor:pointer" onclick="share('wa')"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="chatbot-container">
+        <div id="chat-window">
+            <div class="chat-header">Asistente AUNAR</div>
+            <div id="chat-messages">
+                <div class="bot-msg">¡Hola! Soy el asistente de la Revista Digital. ¿Te gustaría saber sobre Neurociencia, Aplicaciones Móviles o Inteligencia Artificial?";</div>
+            </div>
+            <div class="chat-footer">
+                <input type="text" id="chat-input" placeholder="Escribe tu pregunta aquí...">
+            </div>
+        </div>
+        <button id="chat-button" onclick="toggleChat()">
+            <i class="bi bi-robot"></i>
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script th:src="@{/js/chatbot.js}"></script>
+
+    <script>
+        // Lógica de Estrellas
+        document.querySelectorAll('#starRating i').forEach(star => {
+            star.addEventListener('click', function() {
+                let rating = this.getAttribute('data-value');
+                document.getElementById('ratingResult').innerText = "¡Gracias!" + rating + "";
+                document.querySelectorAll('#starRating i').forEach((s, index) => {
+                    s.className = index < rating ? 'bi bi-star-fill text-warning' : 'bi bi-star';
+                });
+            });
+        });
+
+        // Lógica de Compartir
+        function share(p) {
+            let u = window.location.href;
+            if(p=='fb') window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(u));
+            if(p=='wa') window.open('https://wa.me/?text=Mira la nueva Revista Digital AUNAR: ' + encodeURIComponent(u));
+        }
+    </script>
+</body>
+</html>
+
